@@ -1,0 +1,226 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connection type",
+        "menu_options": {
+          "serial": "Serial port (Modbus RTU)",
+          "tcp": "Modbus TCP gateway"
+        }
+      },
+      "serial": {
+        "title": "Connect over a serial port",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "device": "Local serial port, or a port shared over the network by a serial proxy.",
+          "baudrate": "Must match the drive's Fd.00 setting; the factory setting is 9600 bit/s.",
+          "parity": "Must match the drive's Fd.01 setting; the factory setting is no parity.",
+          "stopbits": "Must match the drive's Fd.01 setting; the factory setting is one stop bit.",
+          "unit_id": "Address of this drive on the bus, 1 to 247."
+        }
+      },
+      "tcp": {
+        "title": "Connect over Modbus TCP",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the Modbus TCP gateway.",
+          "port": "Modbus TCP port, usually 502.",
+          "unit_id": "Address of this drive on the bus, 1 to 247."
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "menu_options": {
+          "reconfigure_serial": "Serial port (Modbus RTU)",
+          "reconfigure_tcp": "Modbus TCP gateway"
+        }
+      },
+      "reconfigure_serial": {
+        "title": "Change the serial connection",
+        "data": {
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "device": "Local serial port, or a port shared over the network by a serial proxy.",
+          "baudrate": "Must match the drive's Fd.00 setting.",
+          "parity": "Must match the drive's Fd.01 setting.",
+          "stopbits": "Must match the drive's Fd.01 setting.",
+          "unit_id": "Address of this drive on the bus, 1 to 247."
+        }
+      },
+      "reconfigure_tcp": {
+        "title": "Change the network connection",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the Modbus TCP gateway.",
+          "port": "Modbus TCP port, usually 502.",
+          "unit_id": "Address of this drive on the bus, 1 to 247."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "This drive is already configured on {link} at address {address}.",
+      "cannot_connect": "Could not reach the drive at {link} (address {address}). Check the connection settings and its address on the bus.",
+      "cannot_open_link": "Could not open {link}. Check that it exists, is not busy with another program, and that its settings match.",
+      "connection_conflict": "This drive is already used with different connection settings at {link} (address {address}). Change those settings on the existing entry instead.",
+      "device_refused_check": "The device at {link} (address {address}) answered but refused the telemetry read ({register}). Check that it is an STV050 and that its protocol is standard Modbus (Fd.05 = 1).",
+      "port_held_elsewhere": "This port is already open as {held}. Home Assistant tells apart the paths it is given, so the same device under two names looks like two ports. Use {held} here, or in the existing Modbus entry instead of {link}.",
+      "port_missing": "Serial device {link} is not there. Pick the port the drive is wired to: the list shows the serial ports the system has right now.",
+      "port_used_by_yaml_hub": "The port {link} is held by the modbus setup in configuration.yaml (hub \"{hub}\"). That setup keeps the port to itself, so this drive cannot share it: remove it from the YAML entry, or use a different port here."
+    },
+    "abort": {
+      "already_configured": "This drive is already configured.",
+      "reconfigure_successful": "Connection settings updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "fault": {
+        "name": "Fault"
+      },
+      "running": {
+        "name": "Running"
+      }
+    },
+    "button": {
+      "reset_fault": {
+        "name": "Reset fault"
+      }
+    },
+    "number": {
+      "frequency_setpoint": {
+        "name": "Frequency setpoint"
+      }
+    },
+    "select": {
+      "operation": {
+        "name": "Operation",
+        "state": {
+          "stop": "Stop",
+          "forward": "Forward",
+          "reverse": "Reverse"
+        }
+      }
+    },
+    "sensor": {
+      "dc_voltage": {
+        "name": "DC link voltage"
+      },
+      "energy": {
+        "name": "Energy"
+      },
+      "fault_code": {
+        "name": "Fault code",
+        "state": {
+          "no_fault": "No fault",
+          "overcurrent_acceleration": "Overcurrent during acceleration",
+          "overcurrent_deceleration": "Overcurrent during deceleration",
+          "overcurrent_steady": "Overcurrent at steady speed",
+          "overvoltage_acceleration": "Overvoltage during acceleration",
+          "overvoltage_deceleration": "Overvoltage during deceleration",
+          "overvoltage_steady": "Overvoltage at steady speed",
+          "control_power_failure": "Control power failure",
+          "undervoltage": "Undervoltage",
+          "drive_overload": "Drive overload",
+          "motor_overload": "Motor overload",
+          "output_phase_loss": "Output phase loss",
+          "module_overheat": "Module overheat",
+          "external_fault": "External fault",
+          "communication_error": "Communication error",
+          "contactor_fault": "Contactor fault",
+          "current_sensor_fault": "Current sensor fault",
+          "autotune_fault": "Autotune fault",
+          "eeprom_fault": "EEPROM fault",
+          "inverter_fault": "Inverter fault",
+          "ground_fault": "Ground fault",
+          "motor_hours_reached": "Motor hours reached",
+          "powered_hours_reached": "Powered hours reached",
+          "load_shedding": "Load shedding",
+          "pid_feedback_open": "PID feedback open",
+          "fast_current_limit_timeout": "Fast current limit timeout",
+          "unknown_code": "Unknown code"
+        }
+      },
+      "firmware_version": {
+        "name": "Firmware version"
+      },
+      "load_type": {
+        "name": "Load type"
+      },
+      "motor_speed": {
+        "name": "Motor speed"
+      },
+      "output_current": {
+        "name": "Output current"
+      },
+      "output_frequency": {
+        "name": "Output frequency"
+      },
+      "output_power": {
+        "name": "Output power"
+      },
+      "output_voltage": {
+        "name": "Output voltage"
+      },
+      "powered_hours": {
+        "name": "Powered hours"
+      },
+      "run_hours": {
+        "name": "Run hours"
+      },
+      "target_frequency": {
+        "name": "Target frequency"
+      },
+      "torque": {
+        "name": "Torque"
+      }
+    }
+  },
+  "exceptions": {
+    "command_source_not_bus": {
+      "message": "The drive does not accept commands from the bus (F0.02 = {value}). Set F0.02 = 2 on the drive."
+    },
+    "device_rejected": {
+      "message": "The drive refused the write."
+    },
+    "fault_active": {
+      "message": "The drive has an active fault (code {code}). Reset the fault before starting."
+    },
+    "frequency_limits_unavailable": {
+      "message": "Frequency limits are not known yet. Wait for the drive settings to be read."
+    },
+    "frequency_out_of_range": {
+      "message": "Frequency {value} Hz is outside the allowed range 0 to {maximum} Hz."
+    },
+    "frequency_source_not_bus": {
+      "message": "The drive does not use the bus as its frequency source (F0.03 = {frequency_source}, F0.07 = {frequency_select}). Set F0.03 = 9 and F0.07 = 0 on the drive."
+    },
+    "invalid_operation": {
+      "message": "Unknown operation {option}."
+    },
+    "no_answer": {
+      "message": "The drive did not answer."
+    },
+    "stop_before_direction_change": {
+      "message": "Stop the drive before changing direction."
+    }
+  }
+}

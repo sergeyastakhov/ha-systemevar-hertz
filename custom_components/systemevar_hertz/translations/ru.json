@@ -1,0 +1,226 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Тип подключения",
+        "menu_options": {
+          "serial": "Последовательный порт (Modbus RTU)",
+          "tcp": "Modbus TCP (шлюз)"
+        }
+      },
+      "serial": {
+        "title": "Подключение через последовательный порт",
+        "data": {
+          "device": "Последовательный порт",
+          "baudrate": "Скорость обмена",
+          "parity": "Чётность",
+          "stopbits": "Стоп-биты",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "device": "Локальный или удалённый последовательный порт.",
+          "baudrate": "Должна совпадать с параметром Fd.00 привода; заводское значение — 9600 бит/с.",
+          "parity": "Должна совпадать с параметром Fd.01 привода; заводское значение — без чётности.",
+          "stopbits": "Должно совпадать с параметром Fd.01 привода; заводское значение — один стоп-бит.",
+          "unit_id": "Адрес привода на шине, от 1 до 247."
+        }
+      },
+      "tcp": {
+        "title": "Подключение через Modbus TCP",
+        "data": {
+          "host": "Хост",
+          "port": "Порт",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "host": "Имя хоста или IP-адрес шлюза Modbus TCP.",
+          "port": "Порт Modbus TCP, обычно 502.",
+          "unit_id": "Адрес привода на шине, от 1 до 247."
+        }
+      },
+      "reconfigure": {
+        "title": "Изменить подключение",
+        "menu_options": {
+          "reconfigure_serial": "Последовательный порт (Modbus RTU)",
+          "reconfigure_tcp": "Modbus TCP (шлюз)"
+        }
+      },
+      "reconfigure_serial": {
+        "title": "Изменить последовательное подключение",
+        "data": {
+          "device": "Последовательный порт",
+          "baudrate": "Скорость обмена",
+          "parity": "Чётность",
+          "stopbits": "Стоп-биты",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "device": "Локальный или удалённый последовательный порт.",
+          "baudrate": "Должна совпадать с параметром Fd.00 привода.",
+          "parity": "Должна совпадать с параметром Fd.01 привода.",
+          "stopbits": "Должно совпадать с параметром Fd.01 привода.",
+          "unit_id": "Адрес привода на шине, от 1 до 247."
+        }
+      },
+      "reconfigure_tcp": {
+        "title": "Изменить сетевое подключение",
+        "data": {
+          "host": "Хост",
+          "port": "Порт",
+          "unit_id": "Адрес на шине"
+        },
+        "data_description": {
+          "host": "Имя хоста или IP-адрес шлюза Modbus TCP.",
+          "port": "Порт Modbus TCP, обычно 502.",
+          "unit_id": "Адрес привода на шине, от 1 до 247."
+        }
+      }
+    },
+    "error": {
+      "already_configured": "Этот привод уже настроен на {link} с адресом {address}.",
+      "cannot_connect": "Не удалось связаться с приводом по {link} (адрес {address}). Проверьте параметры подключения и адрес на шине.",
+      "cannot_open_link": "Не удалось открыть {link}. Проверьте, что порт существует, не занят другой программой и его параметры совпадают.",
+      "connection_conflict": "Этот привод уже используется с другими параметрами подключения по {link} (адрес {address}). Измените параметры существующей записи.",
+      "device_refused_check": "Устройство по {link} (адрес {address}) ответило, но отклонило чтение телеметрии ({register}). Проверьте, что это STV050 и что выбран стандартный протокол Modbus (Fd.05 = 1).",
+      "port_held_elsewhere": "Этот порт уже открыт как {held}. Home Assistant различает пути к порту, поэтому одно устройство под двумя именами выглядит как два порта. Укажите {held} здесь или в существующей записи Modbus вместо {link}.",
+      "port_missing": "Последовательного устройства {link} нет. Выберите порт, к которому подключён привод: список показывает порты, доступные системе сейчас.",
+      "port_used_by_yaml_hub": "Порт {link} занят настройкой modbus из configuration.yaml (хаб \"{hub}\"). Эта настройка держит порт монопольно, поэтому привод не может его использовать: уберите устройство из YAML или выберите другой порт здесь."
+    },
+    "abort": {
+      "already_configured": "Этот привод уже настроен.",
+      "reconfigure_successful": "Параметры подключения обновлены."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "fault": {
+        "name": "Авария"
+      },
+      "running": {
+        "name": "Работа"
+      }
+    },
+    "button": {
+      "reset_fault": {
+        "name": "Сброс ошибки"
+      }
+    },
+    "number": {
+      "frequency_setpoint": {
+        "name": "Уставка частоты"
+      }
+    },
+    "select": {
+      "operation": {
+        "name": "Работа",
+        "state": {
+          "stop": "Стоп",
+          "forward": "Вперёд",
+          "reverse": "Реверс"
+        }
+      }
+    },
+    "sensor": {
+      "dc_voltage": {
+        "name": "Напряжение звена"
+      },
+      "energy": {
+        "name": "Энергия"
+      },
+      "fault_code": {
+        "name": "Код ошибки",
+        "state": {
+          "no_fault": "Нет ошибки",
+          "overcurrent_acceleration": "Перегрузка по току при разгоне",
+          "overcurrent_deceleration": "Перегрузка по току при торможении",
+          "overcurrent_steady": "Перегрузка по току при постоянной скорости",
+          "overvoltage_acceleration": "Перенапряжение при разгоне",
+          "overvoltage_deceleration": "Перенапряжение при торможении",
+          "overvoltage_steady": "Перенапряжение при постоянной скорости",
+          "control_power_failure": "Авария питания схемы управления",
+          "undervoltage": "Пониженное напряжение",
+          "drive_overload": "Перегрузка преобразователя",
+          "motor_overload": "Перегрузка двигателя",
+          "output_phase_loss": "Обрыв выходной фазы",
+          "module_overheat": "Перегрев модуля",
+          "external_fault": "Внешняя ошибка",
+          "communication_error": "Ошибка связи",
+          "contactor_fault": "Неисправность контактора",
+          "current_sensor_fault": "Неисправность датчика тока",
+          "autotune_fault": "Ошибка автонастройки",
+          "eeprom_fault": "Ошибка EEPROM",
+          "inverter_fault": "Неисправность инвертора",
+          "ground_fault": "Замыкание на землю",
+          "motor_hours_reached": "Достигнуты моточасы",
+          "powered_hours_reached": "Достигнуто время под напряжением",
+          "load_shedding": "Сброс нагрузки",
+          "pid_feedback_open": "Обрыв обратной связи PID",
+          "fast_current_limit_timeout": "Таймаут быстрого токоограничения",
+          "unknown_code": "Неизвестный код"
+        }
+      },
+      "firmware_version": {
+        "name": "Версия прошивки"
+      },
+      "load_type": {
+        "name": "Тип нагрузки"
+      },
+      "motor_speed": {
+        "name": "Обороты двигателя"
+      },
+      "output_current": {
+        "name": "Выходной ток"
+      },
+      "output_frequency": {
+        "name": "Выходная частота"
+      },
+      "output_power": {
+        "name": "Выходная мощность"
+      },
+      "output_voltage": {
+        "name": "Выходное напряжение"
+      },
+      "powered_hours": {
+        "name": "Часы под напряжением"
+      },
+      "run_hours": {
+        "name": "Моточасы"
+      },
+      "target_frequency": {
+        "name": "Заданная частота"
+      },
+      "torque": {
+        "name": "Момент"
+      }
+    }
+  },
+  "exceptions": {
+    "command_source_not_bus": {
+      "message": "Привод не принимает команды по шине (F0.02 = {value}). Установите на приводе F0.02 = 2."
+    },
+    "device_rejected": {
+      "message": "Привод отклонил запись."
+    },
+    "fault_active": {
+      "message": "У привода активная авария (код {code}). Сбросьте ошибку перед пуском."
+    },
+    "frequency_limits_unavailable": {
+      "message": "Пределы частоты ещё неизвестны. Дождитесь чтения параметров привода."
+    },
+    "frequency_out_of_range": {
+      "message": "Частота {value} Гц вне допустимого диапазона от 0 до {maximum} Гц."
+    },
+    "frequency_source_not_bus": {
+      "message": "Привод не использует шину как источник частоты (F0.03 = {frequency_source}, F0.07 = {frequency_select}). Установите на приводе F0.03 = 9 и F0.07 = 0."
+    },
+    "invalid_operation": {
+      "message": "Неизвестная операция {option}."
+    },
+    "no_answer": {
+      "message": "Привод не ответил."
+    },
+    "stop_before_direction_change": {
+      "message": "Остановите привод перед сменой направления."
+    }
+  }
+}

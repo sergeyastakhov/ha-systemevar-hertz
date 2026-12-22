@@ -1,0 +1,76 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "fault": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "running": {
+        "default": "mdi:run-fast"
+      }
+    },
+    "button": {
+      "reset_fault": {
+        "default": "mdi:backup-restore"
+      }
+    },
+    "number": {
+      "frequency_setpoint": {
+        "default": "mdi:speedometer"
+      }
+    },
+    "select": {
+      "operation": {
+        "default": "mdi:state-machine",
+        "state": {
+          "stop": "mdi:stop-circle-outline",
+          "forward": "mdi:play-circle-outline",
+          "reverse": "mdi:skip-previous-circle-outline"
+        }
+      }
+    },
+    "sensor": {
+      "dc_voltage": {
+        "default": "mdi:flash"
+      },
+      "energy": {
+        "default": "mdi:lightning-bolt"
+      },
+      "fault_code": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "firmware_version": {
+        "default": "mdi:chip"
+      },
+      "load_type": {
+        "default": "mdi:fan"
+      },
+      "motor_speed": {
+        "default": "mdi:rotate-right"
+      },
+      "output_current": {
+        "default": "mdi:current-ac"
+      },
+      "output_frequency": {
+        "default": "mdi:sine-wave"
+      },
+      "output_power": {
+        "default": "mdi:flash"
+      },
+      "output_voltage": {
+        "default": "mdi:lightning-bolt-outline"
+      },
+      "powered_hours": {
+        "default": "mdi:timer-outline"
+      },
+      "run_hours": {
+        "default": "mdi:timer-sand"
+      },
+      "target_frequency": {
+        "default": "mdi:target"
+      },
+      "torque": {
+        "default": "mdi:gauge"
+      }
+    }
+  }
+}

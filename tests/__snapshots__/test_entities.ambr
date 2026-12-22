@@ -1,0 +1,77 @@
+# serializer version: 1
+# name: test_enabled_entity_states_are_stable
+  dict({
+    'binary_sensor.systemevar_hertz_stv050_address_1_fault': dict({
+      'device_class': 'problem',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Fault',
+      'state': 'off',
+      'unit': None,
+    }),
+    'binary_sensor.systemevar_hertz_stv050_address_1_running': dict({
+      'device_class': 'running',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Running',
+      'state': 'on',
+      'unit': None,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_dc_link_voltage': dict({
+      'device_class': 'voltage',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) DC link voltage',
+      'state': '310.0',
+      'unit': <UnitOfElectricPotential.VOLT: 'V'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_energy': dict({
+      'device_class': 'energy',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Energy',
+      'state': '42',
+      'unit': <UnitOfEnergy.KILO_WATT_HOUR: 'kWh'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_fault_code': dict({
+      'device_class': 'enum',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Fault code',
+      'state': 'no_fault',
+      'unit': None,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_motor_speed': dict({
+      'device_class': None,
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Motor speed',
+      'state': '1450',
+      'unit': 'rpm',
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_output_current': dict({
+      'device_class': 'current',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Output current',
+      'state': '1.0',
+      'unit': <UnitOfElectricCurrent.AMPERE: 'A'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_output_frequency': dict({
+      'device_class': 'frequency',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Output frequency',
+      'state': '25.0',
+      'unit': <UnitOfFrequency.HERTZ: 'Hz'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_output_power': dict({
+      'device_class': 'power',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Output power',
+      'state': '0.5',
+      'unit': <UnitOfPower.KILO_WATT: 'kW'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_output_voltage': dict({
+      'device_class': 'voltage',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Output voltage',
+      'state': '220',
+      'unit': <UnitOfElectricPotential.VOLT: 'V'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_target_frequency': dict({
+      'device_class': 'frequency',
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Target frequency',
+      'state': '12.5',
+      'unit': <UnitOfFrequency.HERTZ: 'Hz'>,
+    }),
+    'sensor.systemevar_hertz_stv050_address_1_torque': dict({
+      'device_class': None,
+      'friendly_name': 'SystemeVar Hertz STV050 (address 1) Torque',
+      'state': '12.5',
+      'unit': '%',
+    }),
+  })
+# ---

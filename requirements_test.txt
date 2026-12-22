@@ -1,0 +1,14 @@
+# What the modbus integration of the Home Assistant under test needs. The harness ships
+# HA 2026.10.4, whose modbus pins pymodbus 3.13.1, modbus-connection 4.12.4 and tmodbus
+# 0.6.2; tests run on that stack so they prove the versions users on the declared minimum
+# actually get.
+pymodbus==3.13.1
+modbus-connection[tmodbus]==4.12.4
+tmodbus==0.6.2
+
+systemevar-hertz-modbus-library==0.1.0
+pytest-homeassistant-custom-component==0.13.375
+pytest-cov>=6.0
+syrupy>=5.0
+ruff>=0.9
+mypy>=1.13

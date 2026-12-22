@@ -1,0 +1,32 @@
+{
+  "domain": "systemevar_hertz",
+  "name": "SystemeVar Hertz",
+  "categories": [
+    "diy_makers.boards_hardware",
+    "sensors"
+  ],
+  "codeowners": [
+    "@sergeyastakhov"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "modbus"
+  ],
+  "dependencies": [
+    "modbus"
+  ],
+  "documentation": "https://github.com/sergeyastakhov/ha-systemevar-hertz",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/sergeyastakhov/ha-systemevar-hertz/issues",
+  "loggers": [
+    "systemevar_hertz_modbus_library",
+    "modbus_connection",
+    "tmodbus"
+  ],
+  "quality_scale": "bronze",
+  "requirements": [
+    "systemevar-hertz-modbus-library==0.1.0"
+  ],
+  "version": "0.1.0"
+}

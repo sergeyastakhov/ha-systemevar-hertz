@@ -1,0 +1,150 @@
+rules:
+  action-setup:
+    status: exempt
+    comment: The integration registers no actions; entities write through their own methods.
+  appropriate-polling:
+    status: done
+    comment: Fast telemetry is polled every 5 seconds and the settings and counters once a minute.
+  brands:
+    status: done
+    comment: brand/icon.png, icon@2x.png, logo.png and logo@2x.png ship inside the integration.
+  common-modules:
+    status: done
+    comment: Shared entity code lives in entity.py, shared guards and writes in coordinator.py.
+  config-flow:
+    status: done
+    comment: Serial, TCP and reconfigure are set up through the UI without YAML.
+  config-flow-test-coverage:
+    status: done
+    comment: Every step, error, abort and return branch is covered by the flow tests at 100%.
+  dependency-transparency:
+    status: done
+    comment: The protocol lives in systemevar-hertz-modbus-library on PyPI, pinned to 0.1.0.
+  docs-actions:
+    status: exempt
+    comment: The integration registers no actions.
+  docs-conditions:
+    status: exempt
+    comment: The integration provides no automation conditions.
+  docs-high-level-description:
+    status: done
+  docs-installation-instructions:
+    status: done
+  docs-removal-instructions:
+    status: done
+  docs-triggers:
+    status: exempt
+    comment: The integration provides no automation triggers.
+  entity-event-setup:
+    status: exempt
+    comment: The drive is polled; there are no device events to subscribe to.
+  entity-unique-id:
+    status: done
+    comment: Built from the config entry and entity key, independent of the address and name.
+  has-entity-name:
+    status: done
+  runtime-data:
+    status: done
+    comment: The coordinator lives in entry.runtime_data behind a typed alias.
+  test-before-configure:
+    status: done
+    comment: The flow reads telemetry through a temporary unit before creating the entry.
+  test-before-setup:
+    status: done
+    comment: The first refresh raises ConfigEntryNotReady when the drive stays silent.
+  unique-config-entry:
+    status: done
+    comment: The unique id is the link plus the bus address, so one drive cannot be added twice.
+  action-exceptions:
+    status: exempt
+    comment: The integration registers no actions.
+  config-entry-unloading:
+    status: done
+    comment: Platforms are unloaded on entry unload; the shared connection stays with modbus.
+  docs-configuration-parameters:
+    status: done
+    comment: The README documents the serial, TCP and reconfigure fields and their defaults.
+  docs-installation-parameters:
+    status: done
+    comment: The README explains both transports, the factory defaults and the address range.
+  entity-unavailable:
+    status: done
+    comment: Entities become unavailable after three failed fast polls and recover without reload.
+  integration-owner:
+    status: done
+    comment: Listed in codeowners.
+  log-when-unavailable:
+    status: done
+    comment: One warning is logged at the outage threshold and one info line on recovery.
+  parallel-updates:
+    status: done
+    comment: PARALLEL_UPDATES is zero on every platform; the coordinator serialises reads and writes.
+  reauthentication-flow:
+    status: exempt
+    comment: The drive has no credentials; its link and address are changed through reconfigure.
+  test-coverage:
+    status: done
+    comment: The integration test suite covers 98.3% of statements and branches; config flow is 100%.
+  devices:
+    status: done
+    comment: Every entry creates one device with identifiers, manufacturer and model STV050.
+  diagnostics:
+    status: done
+    comment: Config entry and device diagnostics include cached state, versions and raw registers; the serial path is redacted.
+  discovery:
+    status: exempt
+    comment: A serial bus does not identify the device on the network, and the drive reports no discovery identity.
+  discovery-update-info:
+    status: exempt
+    comment: Nothing is discovered, so there is no discovery info to update.
+  docs-data-update:
+    status: done
+    comment: The README documents the 5-second fast poll, the minute slow reads and three-failure threshold.
+  docs-examples:
+    status: done
+    comment: The README contains automation examples for the setpoint, operation select and fault reset.
+  docs-known-limitations:
+    status: done
+    comment: The README lists the single verified model, no model or serial number, no settings writes, no repairs and no temperature.
+  docs-supported-devices:
+    status: done
+    comment: The README lists the STV050 model family and marks the one verified model and firmware.
+  docs-supported-functions:
+    status: done
+    comment: The README describes the read-only entities, setpoint, operation select and fault-reset button.
+  docs-troubleshooting:
+    status: done
+    comment: The README covers the control-source parameters, missing optional data and the stale translation cache.
+  docs-use-cases:
+    status: done
+    comment: The README explains pump and fan use cases, including the safety of remote commands.
+  dynamic-devices:
+    status: exempt
+    comment: One entry is one drive at one address; no later discovery can add a device to it.
+  entity-category:
+    status: done
+    comment: Versions, counters, load type and the fault code are diagnostic; controls have no category.
+  entity-device-class:
+    status: done
+    comment: Frequency, voltage, current, power and energy use their classes; torque and speed have no matching class and only carry units.
+  entity-disabled-by-default:
+    status: done
+    comment: Diagnostic sensors and the fault-reset button ship disabled.
+  entity-translations:
+    status: done
+    comment: Every entity name and select state comes from strings.json.
+  exception-translations:
+    status: done
+    comment: Guard and write errors carry translation keys with named placeholders.
+  icon-translations:
+    status: done
+    comment: icons.json maps every entity translation key to an icon.
+  reconfiguration-flow:
+    status: done
+    comment: Reconfigure changes the link type, link settings or address and keeps the entry and its entities.
+  repair-issues:
+    status: todo
+    comment: The first version reports control-source problems through entity errors, not repairs.
+  stale-devices:
+    status: exempt
+    comment: The device belongs to its entry and is removed with it; there is no dynamic discovery.
