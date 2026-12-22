@@ -8,7 +8,13 @@ tmodbus==0.6.2
 
 systemevar-hertz-modbus-library==0.1.0
 pytest-homeassistant-custom-component==0.13.375
+
+# The harness patches habluetooth.util.recover_adapter. home-assistant-bluetooth
+# allows any habluetooth >=4, and newer floating releases no longer provide that
+# attribute; keep the version with which the pinned HA 2026.10.4 stack was verified.
+habluetooth==7.1.3
+
 pytest-cov>=6.0
-syrupy>=5.0
+syrupy==6.1.1
 ruff>=0.9
 mypy>=1.13

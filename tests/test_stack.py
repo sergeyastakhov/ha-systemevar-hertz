@@ -50,6 +50,12 @@ def test_modbus_stack_is_pinned_to_the_installed_versions() -> None:
     assert _pinned("pymodbus") == version("pymodbus")
 
 
+def test_harness_support_pins_are_the_installed_versions() -> None:
+    """The harness' Bluetooth shim and snapshot serializer do not float."""
+    assert _pinned("habluetooth") == version("habluetooth")
+    assert _pinned("syrupy") == version("syrupy")
+
+
 def test_declared_version_is_semantic() -> None:
     """The integration declares the release version and it is a plain SemVer."""
     assert MANIFEST["version"] == "0.1.0"
