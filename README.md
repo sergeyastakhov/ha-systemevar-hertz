@@ -1,3 +1,5 @@
+[English](README.md) | [Русский](README.ru.md)
+
 # ha-systemevar-hertz
 
 Home Assistant integration for **SystemeVar Hertz** variable frequency drives of the **STV050**
